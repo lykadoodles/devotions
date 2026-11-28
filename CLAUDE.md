@@ -62,8 +62,9 @@ Tagalog revision is copyrighted: don't add it. Tagalog UI translation is planned
   the workflow run number (builds are numbered 1, 2, … 57…). It publishes `Lamp.apk` and
   `Lamp.aab` to the GitHub release tagged `latest`. Download with
   `gh api -H "Accept: application/octet-stream" repos/lykadoodles/devotions/releases/assets/<id>`.
-- The workflow caches Gradle and falls back to mirrors (Tencent for Gradle, Google's Maven
-  Central mirror) when GitHub downloads time out. A failed run for a GitHub outage can just be
+- The workflow caches Gradle, falls back to a Gradle mirror (Tencent) when GitHub downloads time
+  out, and always reads libraries from Google's Maven Central mirror (Maven Central rate-limits
+  GitHub's build machines with 429 errors). A failed run for a GitHub outage can just be
   re-run; it keeps its run number.
 - **Re-running an old run republishes `latest` with that older build**: if that happens,
   re-run the newest run so `latest` is the highest build again.
