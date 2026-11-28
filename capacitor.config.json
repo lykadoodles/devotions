@@ -6,7 +6,12 @@
     "backgroundColor": "#1f44c4"
   },
   "plugins": {
-    "CapacitorHttp": { "enabled": true },
-    "LocalNotifications": { "iconColor": "#2453E6" }
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lamp",
+      "iconColor": "#2453E6"
+    }
   }
 }
