@@ -39,6 +39,7 @@ For anything visual or social media: **brand/BRAND.md** (logo, colours, fonts, v
 | `prayerlist.js`, `journal.js`, `rhema.js` | Prayer list, highlights/notes, verse of the day |
 | `sharecard.js` | Share a verse as a picture (canvas: backgrounds, own photo, fonts) |
 | `sheets.js` | All pop-ups: scroll lock, swipe-down to close, keep keyboard on form buttons |
+| `back.js` | Android back button (via @capacitor/app): close pop-up → go back → go up a level → background on Today |
 | `widgets.js` | Writes the home-screen widget summary (`lamp.widget`) and applies widget taps |
 | `backup.js` | .json backup/restore (includes notebook images, excludes API keys) |
 

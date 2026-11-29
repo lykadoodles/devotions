@@ -17,6 +17,7 @@ import { openCardMaker } from './sharecard.js';
 import { initSheets } from './sheets.js';
 import * as Notebook from './notebook.js';
 import * as Widgets from './widgets.js';
+import { initBack } from './back.js';
 import * as Planner from './planner.js';
 
 const $app = document.getElementById('app');
@@ -2206,6 +2207,7 @@ document.addEventListener('visibilitychange', () => {
 
 (async function init() {
   initSheets();
+  initBack();
   await Promise.all([load(), loadPlan()]);
   countOpen();
   Planner.init({ app: $app, toast, onChange: () => scheduleReminders(), askNotif: () => notifPermission(), refs: findRefs });
