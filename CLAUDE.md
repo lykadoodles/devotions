@@ -71,8 +71,14 @@ Tagalog revision is copyrighted: don't add it. Tagalog UI translation is planned
   re-run the newest run so `latest` is the highest build again.
 - **iOS:** `.github/workflows/ios.yml` (macOS). Without secrets it does a simulator check build;
   with `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_KEY_P8`, `APPLE_TEAM_ID` it archives
-  and uploads to TestFlight. Privacy manifest: `scripts/ios/`. Apple Developer enrollment was
-  pending as of Nov 2026; iOS widgets would need a separate WidgetKit extension.
+  and uploads to TestFlight. Privacy manifest: `scripts/ios/`. iOS widgets would need a separate
+  WidgetKit extension.
+- **iOS account:** Apple Developer membership is on Angelica's sister Ashley's account (individual,
+  Team ID `CVGD2GQUBU`); only she can open Certificates/Identifiers. App Store Connect app:
+  "Lamp - Bible in a Year" (the name with a colon was taken), SKU `lamp-ios`. First TestFlight
+  upload: 1.0.28 (27 Dec 2026). Runs on `macos-26` with the newest Xcode (uploads need the iOS 26
+  SDK). The archive is unsigned and the export signs it with Apple-managed certificates, so the API
+  key must have **Admin** access (App Manager gives "Cloud signing permission error").
 - **Play Console:** releases go to closed testing, then production. Play allows one draft per
   track; an old draft blocks "Create new release" until edited or discarded. Don't sideload the
   APK over a Play install: Play re-signs the app, so it would need an uninstall (data loss).
