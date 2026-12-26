@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       HAS_ASC: ${{ secrets.APPSTORE_KEY_ID != '' && secrets.APPSTORE_ISSUER_ID != '' && secrets.APPSTORE_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
       BUILD_NUMBER: ${{ github.run_number }}
@@ -59,6 +59,11 @@ jobs:
           cp scripts/ios/PrivacyInfo.xcprivacy ios/App/App/
           gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document
           ruby scripts/ios/add-privacy.rb
+
+      - name: Use the newest Xcode (App Store needs Xcode 26+)
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          echo "Using $X"; sudo xcode-select -s "$X"; xcodebuild -version
 
       - name: Check build (simulator)
         if: env.HAS_ASC != 'true'
