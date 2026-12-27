@@ -81,6 +81,11 @@ const KNOWN = {
 };
 // Each accent's default voice ("en-US-language" and so on)
 const DEFAULT_VOICE = { 'en-us': 'm', 'en-gb': 'f', 'en-au': 'f', 'en-ng': 'f', 'en-in': 'f' };
+// iPhone voices go by name (com.apple.voice.compact.en-US.Samantha), not by a gender code
+const APPLE = Object.fromEntries([
+  ...'samantha allison ava susan victoria zoe nicky noelle joelle kathy karen serena kate stephanie martha moira tessa fiona veena sandy shelley flo grandma catherine'.split(' ').map((x) => [x, 'f']),
+  ...'alex aaron fred tom evan nathan ralph reed rocko eddy grandpa junior albert daniel arthur oliver jamie malcolm gordon lee rishi'.split(' ').map((x) => [x, 'm']),
+]);
 export function genderOf(v) {
   if (!v) return '';
   const id = v.voiceURI || v.name || '';
@@ -91,6 +96,8 @@ export function genderOf(v) {
   if (/\bfemale\b|\bwoman\b/.test(n)) return 'f';
   if (/\bmale\b|\bman\b/.test(n)) return 'm';
   const code = n.match(/-x-([a-z]{3})(?:-|\b)/); if (code && KNOWN[code[1]]) return KNOWN[code[1]];
+  const apple = (v.voiceURI || '').match(/\.([A-Za-z]+)(?:-(?:compact|premium|enhanced))?$/)?.[1] || (v.name || '').split(/[\s(]/)[0];
+  if (apple && APPLE[apple.toLowerCase()]) return APPLE[apple.toLowerCase()];
   const lang = n.match(/\b([a-z]{2,3}[-_][a-z]{2})[-_]language\b/); if (lang && DEFAULT_VOICE[lang[1].replace('_', '-')]) return DEFAULT_VOICE[lang[1].replace('_', '-')];
   return '';
 }
