@@ -76,7 +76,7 @@ Tagalog revision is copyrighted: don't add it. Tagalog UI translation is planned
 - **iOS account:** Apple Developer membership is on Angelica's sister Ashley's account (individual,
   Team ID `CVGD2GQUBU`); only she can open Certificates/Identifiers. App Store Connect app:
   "Lamp - Bible in a Year" (the name with a colon was taken), SKU `lamp-ios`. First TestFlight
-  upload: 1.0.28 (27 Dec 2026). Runs on `macos-26` with the newest Xcode (uploads need the iOS 26
+  upload: 1.0.28 (27 Dec 2026). Runs on `macos-15` (macos-26 often had no free machines) with the newest Xcode (uploads need the iOS 26
   SDK). The archive is unsigned and the export signs it with Apple-managed certificates, so the API
   key must have **Admin** access (App Manager gives "Cloud signing permission error"). iPhone only
   (`TARGETED_DEVICE_FAMILY=1`), so no iPad screenshots are needed. App Store text and screenshots:
