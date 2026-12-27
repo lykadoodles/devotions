@@ -117,6 +117,8 @@ eslint (`no-undef`) before building; a stray variable once crashed the Catch up 
   SCHEDULE_EXACT_ALARM permission is removed in the workflow. Without the flag, the
   local-notifications plugin (8.x) opens Android's "Alarms & reminders" page, whose switch is
   greyed out for Lamp, so reminders broke (Nov 2026).
+- **iPhone zoom:** the viewport has `maximum-scale=1`. iOS zooms in on any text box under 16px and
+  stays zoomed, which looked like a broken, sideways-sliding layout (Dec 2026). Keep it.
 - Keep it simple, practical and fast to ship; small, tested builds.
 - Testers write in Taglish; replies for the testers' group chat are usually in Taglish.
 
