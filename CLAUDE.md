@@ -78,7 +78,9 @@ Tagalog revision is copyrighted: don't add it. Tagalog UI translation is planned
   "Lamp - Bible in a Year" (the name with a colon was taken), SKU `lamp-ios`. First TestFlight
   upload: 1.0.28 (27 Dec 2026). Runs on `macos-26` with the newest Xcode (uploads need the iOS 26
   SDK). The archive is unsigned and the export signs it with Apple-managed certificates, so the API
-  key must have **Admin** access (App Manager gives "Cloud signing permission error").
+  key must have **Admin** access (App Manager gives "Cloud signing permission error"). iPhone only
+  (`TARGETED_DEVICE_FAMILY=1`), so no iPad screenshots are needed. App Store text and screenshots:
+  `store/appstore/` (made by `brand/source/appstore-*.js`).
 - **Play Console:** releases go to closed testing, then production. Play allows one draft per
   track; an old draft blocks "Create new release" until edited or discarded. Don't sideload the
   APK over a Play install: Play re-signs the app, so it would need an uninstall (data loss).
