@@ -23,6 +23,7 @@ export function parentOf(hash) {
     case 'bible': return b ? `#/bible/${a}` : a ? '#/bible' : HOME;
     case 'planner': return a && !/^\d{4}-/.test(a) ? '#/planner' : HOME;
     case 'day': return '#/journey';
+    case 'challenge': return a ? '#/challenge' : HOME;
     default: return HOME; // read, pray, catchup and the other tabs
   }
 }

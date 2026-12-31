@@ -19,6 +19,7 @@ import * as Notebook from './notebook.js';
 import * as Widgets from './widgets.js';
 import { initBack } from './back.js';
 import * as Planner from './planner.js';
+import * as Challenge from './challenge.js';
 
 const $app = document.getElementById('app');
 const $tabs = document.getElementById('tabs');
@@ -434,6 +435,7 @@ function viewToday(date) {
       return `<a class="btn primary block devo-cta rise" href="#/devo${daySuffix(t)}">${icon('play')} ${ahead ? `${started ? 'Continue' : 'Start'} Day ${n}’s devotion` : started ? 'Continue today’s devotion' : 'Start today’s devotion'}</a>`;
     })()}
     ${Audio.available() ? `<button class="listen-cta rise" data-action="listen-today" data-date="${t}">${icon('headphones')} Listen to ${ahead ? `Day ${n}’s` : 'today’s'} reading</button>` : ''}
+    ${t === today() ? Challenge.todayCard() : ''}
 
     ${ahead ? '' : `<section class="rhema rise" id="rhema" style="animation-delay:.15s">
       <div class="rhema-head">
@@ -1189,7 +1191,7 @@ async function viewFreeReader(b, c, v) {
   const renderTop = () => `
     <div class="reader-top t-free">
       <div class="row">
-        <a class="icon-btn" href="${bibleHref(b)}" aria-label="Back">${icon('back')}</a>
+        <a class="icon-btn" href="${Challenge.fromChallenge() && Challenge.isChallengeChapter(b, c) ? '#/challenge' : bibleHref(b)}" aria-label="Back">${icon('back')}</a>
         <button class="reader-title as-btn" data-action="reading-sheet" aria-label="Change translation and reading options">
           <div class="track">${b <= 38 ? 'Old Testament' : 'New Testament'}</div>
           <div class="ref">${esc(ref)}<span class="ref-tr"> · <span class="tr-name">${shown || currentTranslation()}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div>
@@ -1210,6 +1212,7 @@ async function viewFreeReader(b, c, v) {
     ${res.note ? `<div class="note" style="margin:12px 16px 0">${esc(res.note)}</div>` : ''}
     <article class="scripture t-free">${res.html}</article>
     <div class="reader-foot free-foot">
+      ${Challenge.readerFoot(b, c)}
       <div class="free-nav">
         ${prev ? `<a class="btn block" href="${bibleHref(prev[0], prev[1])}">${icon('back')} ${esc(label(freeRange(`${prev[0]}.${prev[1]}`)))}</a>` : '<span></span>'}
         ${next ? `<a class="btn block" href="${bibleHref(next[0], next[1])}">${esc(label(freeRange(`${next[0]}.${next[1]}`)))} ${icon('arrow')}</a>` : '<span></span>'}
@@ -1809,8 +1812,9 @@ function routeView(same) {
   const reader = view === 'read' || view === 'pray' || (view === 'bible' && !!b);
   $tabs.hidden = reader;
   if (!reader && music.isPlaying()) { music.stop(); }
-  $tabs.querySelectorAll('a').forEach((x) => x.classList.toggle('on', x.dataset.tab === (view === 'day' ? 'today' : view === 'journal' || view === 'notebook' ? 'journey' : view || 'today')));
+  $tabs.querySelectorAll('a').forEach((x) => x.classList.toggle('on', x.dataset.tab === (view === 'day' || view === 'challenge' ? 'today' : view === 'journal' || view === 'notebook' ? 'journey' : view || 'today')));
   if (!reader && !same) window.scrollTo(0, 0);
+  if (view !== 'bible' && view !== 'challenge') sessionStorage.removeItem('lamp.nt30');
   if (view === 'pray') return viewPrayer(a === 'close' ? 'close' : 'open', isDate(b) && b > today() ? b : today());
   if (view === 'day') return viewToday(isDate(a) ? a : today());
   if (view === 'bible') return b ? viewFreeReader(+a, +b, +c || 0) : a ? viewBibleBook(+a) : viewBible();
@@ -1819,6 +1823,7 @@ function routeView(same) {
   if (view === 'planner') { if (!Planner.enabled()) { location.replace('#/today'); return; } return Planner.render(a, b); }
   if (view === 'settings') { viewSettings(); fillSavedNote(); fillVoiceNames(); return; }
   if (view === 'catchup') return viewCatchup();
+  if (view === 'challenge') return Challenge.render(a);
   if (view === 'prayer') return viewPrayerList();
   if (view === 'journal') return viewJournal();
   if (view === 'notebook') return Notebook.render(a, b);
@@ -2212,6 +2217,7 @@ document.addEventListener('visibilitychange', () => {
   countOpen();
   Planner.init({ app: $app, toast, onChange: () => scheduleReminders(), askNotif: () => notifPermission(), refs: findRefs });
   Notebook.init({ app: $app, toast, refs: findRefs, tabs: $tabs });
+  Challenge.init({ app: $app, toast, icon, esc, modal, confetti, haptic, route: () => route() });
   applyTheme();
   route();
   scheduleReminders();

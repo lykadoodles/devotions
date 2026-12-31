@@ -41,6 +41,9 @@ const DEFAULTS = () => ({
   planner: DEFAULT_PLANNER(),
   // Notebook: sermon notes, devotions, letters to God (sync-ready records)
   notebook: [],
+  // New Year Challenge: New Testament in 30 days (see challenge.js)
+  nt30: null,
+  nt30Dismissed: false,
   plannerShownByDefault: true,
 });
 
