@@ -509,7 +509,7 @@ async function loadRhema(idx = currentRhemaIndex()) {
   const show = (res) => {
     if (token !== rhemaToken || !tEl()) return;
     rhemaShown = { ref, range, ...res };
-    tEl().textContent = res.text ? `“${res.text}”` : '';
+    tEl().textContent = res.text ? (/^[“"‘']/.test(res.text.trim()) ? res.text.trim() : `“${res.text.trim()}”`) : ''; // don't double the quotes when the verse opens with one
     rEl().textContent = `${ref}${res.translation ? ` · ${res.translation}` : ''}`;
     box.classList.add('fresh'); setTimeout(() => box.classList.remove('fresh'), 600);
   };

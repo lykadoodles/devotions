@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M8;src:url(/home/claude/devotions/www/fonts/manrope-latin-800-normal.woff2)}
+@font-face{font-family:M6;src:url(/home/claude/devotions/www/fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:M5;src:url(/home/claude/devotions/www/fonts/manrope-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;color:#fff;font-family:M5;
+  background:radial-gradient(120% 60% at 85% -5%,#5b8cff,rgba(91,140,255,0) 55%),radial-gradient(90% 55% at 0% 100%,#3a2fd6,rgba(58,47,214,0) 60%),linear-gradient(180deg,#2a5be8,#1f44c4 45%,#172c88)}
+.abs{position:absolute}
+#glow{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(45% 28% at 50% 50%,rgba(255,150,70,.22),rgba(255,150,70,0) 70%)}
+.brand{left:0;right:0;top:120px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:M8;letter-spacing:.2em;color:#dbe6ff;font-size:36px}
+.center{left:60px;right:60px;text-align:center}
+h1{font-family:M8;letter-spacing:-3px;line-height:1.02;text-shadow:0 0 40px rgba(170,205,255,.6)}
+.acc{color:#ffbf70;text-shadow:0 0 34px rgba(255,160,70,.8)}
+.gold{color:#ffd9a3}
+p{color:#dbe6ff;line-height:1.3}
+.cap{font-family:M8;font-size:58px;letter-spacing:-1px;text-shadow:0 0 30px rgba(170,205,255,.5)}
+.phone{left:228px;top:470px;width:624px;height:1224px;border-radius:70px;padding:12px;
+  background:linear-gradient(150deg,rgba(255,255,255,.6),rgba(255,255,255,.18) 40%,rgba(255,255,255,.38));
+  box-shadow:0 50px 100px -20px rgba(5,10,50,.85),0 0 90px -10px rgba(160,196,255,.5)}
+.screen{position:relative;width:600px;height:1200px;border-radius:58px;overflow:hidden;background:#1f44c4}
+.screen img{position:absolute;left:0;top:0;width:600px}
+.tap{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid #fff;background:rgba(255,255,255,.25);opacity:0}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:999px;background:rgba(23,58,158,.85);border:2px solid rgba(255,255,255,.35);font-family:M6;font-size:36px}
+.cta{display:inline-flex;align-items:center;gap:16px;padding:30px 60px;border-radius:999px;background:#fff;color:#1f44c4;font-family:M8;font-size:50px;box-shadow:0 24px 60px -14px rgba(5,10,50,.8),0 0 60px -6px rgba(255,191,112,.6)}
+canvas{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="glow" class="abs"></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="stars"></div>
+<div class="brand abs" id="brand"><span id="flameS"></span>LAMP</div>
+
+<div class="abs center" id="s1" style="top:560px">
+  <p class="gold" style="font-family:M8;font-size:64px;margin-bottom:10px">Happy New Year!</p>
+  <h1 style="font-size:300px;letter-spacing:-10px" class="acc">2027</h1>
+  <p style="font-size:44px;margin-top:24px">Begin it with God’s Word ✨</p>
+</div>
+<div class="abs center" id="s2" style="top:600px">
+  <p class="gold" style="font-family:M8;font-size:46px;margin-bottom:22px;letter-spacing:.04em">NEW IN LAMP</p>
+  <h1 style="font-size:118px;letter-spacing:-4px">New Testament<br>in <span class="acc">30 days</span></h1>
+  <p style="font-size:50px;margin-top:30px">The New Year Challenge</p>
+</div>
+<div class="abs center cap" id="cap" style="top:300px"></div>
+<div class="abs phone" id="phone"><div class="screen" id="screen"></div></div>
+<div class="abs tap" id="tap"></div>
+
+<div class="abs center" id="s6" style="top:430px">
+  <div id="bigflame" style="display:flex;justify-content:center;margin-bottom:40px"></div>
+  <h1 style="font-size:124px">Start <span class="acc">today</span></h1>
+  <p style="font-size:48px;margin-top:26px">Matthew to Revelation<br>in 30 days, with Lamp</p>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:70px">
+    <span class="pill">📖 About 9 chapters a day</span>
+    <span class="pill">🔥 Catch up anytime</span>
+  </div>
+  <div style="margin-top:90px"><span class="cta">Free on Google Play</span></div>
+  <p style="font-size:38px;margin-top:40px;opacity:.9">No ads · No account · Works offline</p>
+</div>
+<script>
+const FLAME = (w, id) => `<svg viewBox="0 0 100 130" width="${w}" style="display:block;overflow:visible;filter:drop-shadow(0 0 ${w / 4}px rgba(255,150,60,.9)) drop-shadow(0 0 ${w / 14}px rgba(255,210,120,.9))"><defs><radialGradient id="${id}" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".3" stop-color="#ffd166"/><stop offset=".65" stop-color="#f4892f"/><stop offset="1" stop-color="#d9480f"/></radialGradient></defs><path d="M50 4C58 27 84 42 84 78c0 27-16 48-34 48S16 105 16 78c0-20 12-31 19-47 4 14 10 20 15 22C50 37 45 21 50 4z" fill="url(#${id})"/><path d="M50 62c6 12 17 20 17 36 0 14-8 22-17 22s-17-8-17-22c0-12 11-21 17-36z" fill="#fff4c9" opacity=".95"/></svg>`;
+flameS.innerHTML = FLAME(40, 'f1'); bigflame.innerHTML = FLAME(150, 'f2');
+// seeded random
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 16 }, () => ({ x: 40 + rnd() * 1000, y: 60 + rnd() * 1800, s: 14 + rnd() * 26, ph: rnd() * 6.28, sp: 1.5 + rnd() * 2 }));
+stars.innerHTML = STARS.map((s, i) => `<svg class="abs" id="st${i}" style="left:${s.x}px;top:${s.y}px" width="${s.s}" height="${s.s}" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z" fill="#fff3c4" style="filter:drop-shadow(0 0 6px rgba(255,210,120,.9))"/></svg>`).join('');
+const IMGS = ['today-invite', 'today-joined', 'ch-0', 'ch-1', 'ch-2', 'ch-3', 'ch-4', 'ch-tall', 'finished'];
+document.getElementById('screen').innerHTML = IMGS.map((n) => `<img id="i-${n}" src="app/${n}.jpg" style="opacity:0">`).join('');
+const FW = [[0.3, 300, 420, '#ffd166'], [0.9, 800, 360, '#7cd3ff'], [1.6, 540, 300, '#ffbf70'], [2.2, 240, 1380, '#ff9ecf'], [2.7, 840, 1300, '#ffd166']]
+  .map(([t0, x, y, c]) => ({ t0, x, y, c, parts: Array.from({ length: 46 }, () => ({ a: rnd() * 6.283, v: 240 + rnd() * 260 })) }));
+const CONF = Array.from({ length: 140 }, () => ({ x: rnd() * 1080, v: 260 + rnd() * 380, d: rnd() * 1.2, w: 10 + rnd() * 12, r: rnd() * 6.28, rs: (rnd() - .5) * 10, sw: rnd() * 6.28, c: ['#ffd166', '#7cd3ff', '#ff9ecf', '#ffffff', '#7cffb2', '#ffbf70'][Math.floor(rnd() * 6)] }));
+const BOX = JSON.parse(decodeURIComponent(location.hash.slice(1) || '%7B%7D'));
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * cl((b - t) / f); // fade in at a, out at b
+const show = (el, o, y = 0, s = 1) => { el.style.opacity = o; el.style.transform = `translateY(${y}px) scale(${s})`; el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; };
+const CAPS = [[6.6, 10.2, 'Join from the Today screen'], [10.2, 15.0, 'About 9 chapters a day'], [15.0, 18.0, 'Catch up anytime'], [18.0, 21.2, 'Celebrate when you finish 🎉']];
+const TAPS = [[8.3, BOX.join]].concat((BOX.ticks || []).map((p, i) => [11.0 + i * 0.8, p]));
+window.render = (t) => {
+  const fx = document.getElementById('fx').getContext('2d'); fx.clearRect(0, 0, 1080, 1920);
+  STARS.forEach((s, i) => { document.getElementById('st' + i).style.opacity = (.35 + .65 * (.5 + .5 * Math.sin(t * s.sp + s.ph))) * (t > 6.4 && t < 21 ? .5 : 1); });
+  glow.style.opacity = .7 + .3 * Math.sin(t * .8);
+  // scene 1
+  show(s1, win(t, 0.2, 3.2, .5), (1 - ease((t - .2) / .8)) * 60, 1 + t * .01);
+  // fireworks
+  for (const f of FW) { const dt = t - f.t0; if (dt < 0 || dt > 1.6) continue;
+    for (const p of f.parts) { const r = p.v * (1 - Math.exp(-dt * 3)) / 3 * 1.4, x = f.x + Math.cos(p.a) * r, y = f.y + Math.sin(p.a) * r + 60 * dt * dt;
+      fx.globalAlpha = cl(1 - dt / 1.6) ; fx.fillStyle = f.c; fx.beginPath(); fx.arc(x, y, 5 * (1 - dt / 2), 0, 6.283); fx.fill(); }
+    fx.globalAlpha = 1; }
+  // scene 2
+  show(s2, win(t, 3.4, 6.3, .5), (1 - ease((t - 3.4) / .8)) * 60);
+  // captions
+  const c = CAPS.find(([a, b]) => t >= a - .2 && t < b); cap.textContent = c ? c[2] : ''; show(cap, c ? win(t, c[0], c[1], .35) : 0, c ? (1 - ease((t - c[0]) / .5)) * 30 : 0);
+  // phone
+  const pin = ease((t - 6.4) / .8), pout = ease((t - 21.0) / .7);
+  show(phone, t < 6.4 || t > 21.8 ? 0 : cl(pin) * (1 - pout), (1 - pin) * 500 + pout * 300, .96 + .04 * pin);
+  const layers = { 'today-invite': t < 8.5 ? win(t, 6.4, 9, .25) : cl((8.58 - t) / .08), 'today-joined': t < 8.5 ? 0 : win(t, 8.5, 10.35, .08) * (t > 10.1 ? win(t, 8.5, 10.35, .25) : 1), 'ch-0': win(t, 10.2, 11.2, .25), 'ch-1': win(t, 11.15, 12.0, .05), 'ch-2': win(t, 11.95, 12.8, .05), 'ch-3': win(t, 12.75, 13.6, .05), 'ch-4': win(t, 13.55, 15.25, .05), 'ch-tall': win(t, 15.0, 18.2, .3), 'finished': win(t, 18.0, 30, .3) };
+  for (const n of IMGS) document.getElementById('i-' + n).style.opacity = layers[n];
+  document.getElementById('i-ch-tall').style.transform = `translateY(${-ease((t - 15.5) / 2.3) * 2500}px)`;
+  // taps
+  const tp = TAPS.find(([a]) => t >= a - .25 && t < a + .45);
+  if (tp && tp[1]) { const k = (t - tp[0] + .25) / .7, sc = .6 + .6 * k; tap.style.left = (240 + tp[1][0] * 1.5) + 'px'; tap.style.top = (482 + tp[1][1] * 1.5) + 'px'; tap.style.opacity = Math.sin(cl(k) * Math.PI) * .9; tap.style.transform = `scale(${sc})`; } else tap.style.opacity = 0;
+  // confetti over the finish
+  if (t > 18.2 && t < 22) { const dt = t - 18.2; for (const p of CONF) { const y = -40 + (dt - p.d) * p.v; if (y < -40) continue;
+      fx.save(); fx.translate(p.x + Math.sin(dt * 2 + p.sw) * 40, y); fx.rotate(p.r + dt * p.rs); fx.globalAlpha = cl((22 - t) / .6); fx.fillStyle = p.c; fx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); fx.restore(); } }
+  // scene 6: CTA
+  show(s6, win(t, 21.5, 40, .6), (1 - ease((t - 21.5) / .9)) * 80);
+  brand.style.opacity = t > 21.3 ? 1 - cl((t - 21.3) / .4) : 1;
+};
+render(0);
+</script></body></html>
