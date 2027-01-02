@@ -1,3 +1,4 @@
+import { META } from './plan.js';
 // Android back button. Without this, Android closes Lamp on any screen.
 // 1. A pop-up is open → close it (the top one).
 // 2. Lamp has screens to go back to → go back.
@@ -20,7 +21,7 @@ export function parentOf(hash) {
   switch (view) {
     case 'notebook': return a ? '#/notebook' : '#/journey';
     case 'journal': return '#/journey';
-    case 'bible': return b ? `#/bible/${a}` : a ? '#/bible' : HOME;
+    case 'bible': return b && META?.books?.[+a]?.verses?.length > 1 ? `#/bible/${a}` : a ? '#/bible' : HOME; // one-chapter books have no book page
     case 'planner': return a && !/^\d{4}-/.test(a) ? '#/planner' : HOME;
     case 'day': return '#/journey';
     case 'challenge': return a ? '#/challenge' : HOME;

@@ -224,6 +224,10 @@ function cleanHTML(raw, t) {
 // ---------- online fetchers ----------
 const refFor = (ch) => {
   const name = bookName(ch.b, true);
+  // one-chapter books (Obadiah, Philemon, 2–3 John, Jude): the APIs read "3 John 1" as verse 1,
+  // so ask for the whole book by name (verse counts differ between translations: ESV 3 John has 15)
+  const single = META?.books?.[ch.b]?.verses?.length === 1;
+  if (ch.full && single) return name;
   return ch.full ? `${name} ${ch.c}` : `${name} ${ch.c}:${ch.v1}-${ch.v2}`;
 };
 

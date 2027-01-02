@@ -1191,7 +1191,7 @@ async function viewFreeReader(b, c, v) {
   const renderTop = () => `
     <div class="reader-top t-free">
       <div class="row">
-        <a class="icon-btn" href="${Challenge.fromChallenge() && Challenge.isChallengeChapter(b, c) ? '#/challenge' : bibleHref(b)}" aria-label="Back">${icon('back')}</a>
+        <a class="icon-btn" href="${Challenge.fromChallenge() && Challenge.isChallengeChapter(b, c) ? '#/challenge' : META.books[b].verses.length === 1 ? '#/bible' : bibleHref(b)}" aria-label="Back">${icon('back')}</a>
         <button class="reader-title as-btn" data-action="reading-sheet" aria-label="Change translation and reading options">
           <div class="track">${b <= 38 ? 'Old Testament' : 'New Testament'}</div>
           <div class="ref">${esc(ref)}<span class="ref-tr"> · <span class="tr-name">${shown || currentTranslation()}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div>
