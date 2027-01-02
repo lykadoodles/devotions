@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Patch text-to-speech (each verse resolves its own call, so the highlight keeps pace)
+        run: cp scripts/ios/TextToSpeech.swift node_modules/@capacitor-community/text-to-speech/ios/Sources/TextToSpeechPlugin/TextToSpeech.swift
+
       - name: Add Bible API keys
         env:
           NLT_API_KEY: ${{ secrets.NLT_API_KEY }}

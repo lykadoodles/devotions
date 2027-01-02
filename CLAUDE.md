@@ -121,6 +121,10 @@ eslint (`no-undef`) before building; a stray variable once crashed the Catch up 
   greyed out for Lamp, so reminders broke (Nov 2026).
 - **iPhone zoom:** the viewport has `maximum-scale=1`. iOS zooms in on any text box under 16px and
   stays zoomed, which looked like a broken, sideways-sliding layout (Dec 2026). Keep it.
+- **iPhone speech:** the workflow replaces the text-to-speech plugin's `TextToSpeech.swift` with
+  `scripts/ios/TextToSpeech.swift` (each utterance resolves its own call; the stock FIFO list ran the
+  highlight ahead after a stop). Novelty/Eloquence voices are hidden; with no voices picked, iPhone roles
+  get distinct real voices (Premium > Enhanced > basic) instead of pitch shifts.
 - Keep it simple, practical and fast to ship; small, tested builds.
 - Testers write in Taglish; replies for the testers' group chat are usually in Taglish.
 
